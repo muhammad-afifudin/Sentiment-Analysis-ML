@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analisis Sentimen Feedback</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class=" min-h-screen flex items-center justify-center">
+
+    {% if session.logged_in %}
+    <div id="feedback-form" class="bg-white shadow-2xl rounded-lg p-8 w-full max-w-md transform transition duration-500 hover:scale-105">
+
+        <!-- Logout Button -->
+        <div class="flex justify-between items-center mb-6">
+            <div class="text-3xl font-semibold text-gray-800 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                Send Your Feedback
+            </div>
+            <a href="{{ url_for('logout') }}" class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M3 4.5A1.5 1.5 0 014.5 3h7A1.5 1.5 0 0113 4.5V9h-1.5a.5.5 0 000 1H13v3.5a.5.5 0 01-.5.5h-7a.5.5 0 01-.5-.5V4.5zM16 10a.5.5 0 01-.5-.5V7.707l-1.646 1.647a.5.5 0 01-.708-.708L15.293 7H13.5a.5.5 0 010-1H16V4.5a.5.5 0 011 0V9.5a.5.5 0 01-.5.5z" clip-rule="evenodd" />
+                </svg>
+                Logout
+            </a>
+        </div>
+
+        <p class="text-gray-600 text-center mb-4">Hello, <span class="font-semibold">{{ name }}</span></p>
+
+        <!-- Feedback Form -->
+        <form id="feedback" method="post" action="/submit" class="space-y-4">
+            <textarea name="text1" rows="6" class="w-full p-4 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 placeholder-gray-400 transition duration-200 shadow-sm"
+                      placeholder="Masukkan Feedback Anda Disini" required></textarea>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                    <!-- Badan pesawat terbang kertas -->
+                    <path d="M2 3l19 8-8 3-3 8-8-19z"/>
+                    <!-- Garis lipatan pada pesawat -->
+                    <path d="M11 14L21 5 12 15z" fill-opacity="0.7"/>
+                </svg>
+                
+                Submit Feedback
+            </button>
+        </form>
+
+        <!-- Sentiment Result -->
+        {% if final %}
+        <div class="mt-8 p-4 bg-green-100 border-l-4 border-green-500 rounded-lg animate-fadeInUp shadow-lg">
+            <h2 class="text-xl font-bold text-green-700 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-2-9h4a1 1 0 010 2H8a1 1 0 010-2zm-1-3h6a1 1 0 010 2H7a1 1 0 010-2z" clip-rule="evenodd" />
+                </svg>
+                Hasil Sentimen: {{ final }}
+            </h2>
+            <h3 class="text-gray-700">Skor Sentimen: {{ sentiment_score }}%</h3>
+            <h3 class="text-gray-700 mt-1">Nama: {{ name }}</h3>
+            <h3 class="text-gray-700 mt-1">Feedback: {{ text1 }}</h3>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="text-white text-lg font-semibold">Please log in to access the feedback form.</p>
+    {% endif %}
+</body>
+</html>

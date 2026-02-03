@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .animate-fadeIn {
+        animation: fadeIn 0.5s ease-out;
+      }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+      function handleCredentialResponse(response) {
+        const data = JSON.parse(atob(response.credential.split(".")[1]));
+        document.getElementById("user-name").value = data.name || "Anonymous";
+        document.getElementById("login-form").submit();
+      }
+
+      window.onload = function () {
+        google.accounts.id.initialize({
+          client_id:
+            "780703664978-pfo72v3sp0jvjbqqpfp3pcrb4ug33s82.apps.googleusercontent.com",
+          callback: handleCredentialResponse,
+        });
+        google.accounts.id.renderButton(
+          document.getElementById("google-signin-button"),
+          { theme: "outline", size: "large" }
+        );
+        google.accounts.id.prompt();
+      };
+    </script>
+  </head>
+  <body class="flex items-center justify-center min-h-screen bg-gray-100">
+    <div
+      class="bg-white shadow-xl rounded-lg overflow-hidden flex flex-col md:flex-row w-full max-w-4xl animate-fadeIn"
+    >
+      <!-- Left Side (Text and SVG Image) -->
+      <div
+        class="w-full md:w-1/2 bg-indigo-500 p-8 flex flex-col items-left justify-center text-white"
+      >
+        <h2 class="text-3xl font-bold mb-4 text-left">
+          Sentiment Analysis Feedback, Cafe Dewi Pandawa
+        </h2>
+        <p class="mb-6 text-lg text-left">
+          Share your feedback to help us improve. Your opinions matter!
+        </p>
+        <!-- SVG Image -->
+        <svg class="w-3/4 h-auto" viewBox="0 0 24 24" fill="currentColor">
+          <!-- Bagian cangkir -->
+          <path
+            d="M6 15h10c1.65 0 3-1.35 3-3V7H6v5c0 1.65 1.35 3 3 3zm10-4h-1v1h1v1c0 .55-.45 1-1 1H8c-.55 0-1-.45-1-1v-1h1v-1H6V7h10v4z"
+          />
+          <!-- Bagian gagang cangkir -->
+          <path
+            d="M17 8h1.5c1.1 0 2 .9 2 2s-.9 2-2 2H17v-1h1.5c.55 0 1-.45 1-1s-.45-1-1-1H17V8z"
+          />
+          <!-- Bagian uap kopi -->
+          <path d="M8 4h1v2H8V4zm2 0h1v2h-1V4zm2 0h1v2h-1V4z" />
+        </svg>
+      </div>
+
+      <!-- Right Side (Google Login) -->
+      <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+        <!-- Icon Play SVG -->
+        <div class="flex justify-center mb-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-12 w-12 text-gray-800"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+
+        <!-- Login to Continue Title -->
+        <h1 class="text-3xl font-semibold text-gray-800 mb-6 text-center">
+          Login to Continue
+        </h1>
+
+        <form
+          id="login-form"
+          method="post"
+          action="{{ url_for('login') }}"
+          class="text-center"
+        >
+          <div id="google-signin-button" class="flex justify-center mb-4"></div>
+          <input type="hidden" name="name" id="user-name" value="Anonymous" />
+        </form>
+
+        <!-- <p class="text-gray-500 mt-6 text-center">Access your account securely with Google Sign-In</p> -->
+      </div>
+    </div>
+  </body>
+</html>
